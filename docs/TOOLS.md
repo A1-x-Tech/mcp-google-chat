@@ -34,7 +34,7 @@ Registered by [`@a1-x-tech/mcp-google-auth`](https://www.npmjs.com/package/@a1-x
 | `set_client` | Stores the OAuth client from the downloaded `client_secret_*.json` — takes the file **path**, so the secret never passes through the chat. Shared across `mcp-google-*`; tokens stay per server. |
 | `start_login` | Returns the Google consent URL; a one-shot `127.0.0.1` listener (PKCE) catches the redirect. Not read-only on purpose — it binds a port and starts a flow. Expires in 10 minutes. |
 | `finish_login` | Exchanges the code, stores tokens in `~/.config/mcp-google-chat/credentials.json` (0600) and verifies them with a real Chat call; a disabled-API 403 becomes "enable the Chat API in the same project". |
-| `logout` | Revokes the token at Google and deletes the local login. `GOOGLE_CHAT_*` variables are untouched. |
+| `logout` | Deletes the local login; the app's access at Google stays in place. `GOOGLE_CHAT_*` variables are untouched. |
 
 Scopes requested by a login: `chat.spaces.readonly`, `chat.messages`, `chat.messages.reactions`, `chat.memberships.readonly`. `search_spaces` needs the admin scope, which a login deliberately does not request — use the environment path for it.
 
