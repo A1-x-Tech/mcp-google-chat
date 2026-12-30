@@ -47,8 +47,9 @@ npm run smoke      # live check: read-only by default; full disposable write cyc
   thread is targeted — the API's own default silently ignores the thread.
 - `src/tools/spaces.ts` — `list_spaces`, `get_space`, `search_spaces` (admin-only,
   useAdminAccess), `find_direct_message`.
-  `src/tools/messages.ts` — `list_messages`, `get_message`, `send_message`,
-  `update_message`, `delete_message`.
+  `src/tools/messages.ts` — `list_messages`, `search_messages` (always `spaces/-`, query
+  passed verbatim), `list_message_pins`, `get_message`, `send_message`, `update_message`,
+  `delete_message`.
   `src/tools/reactions.ts` — `manage_reactions` (add/list/remove).
   `src/tools/attachments.ts` — `get_attachment` (metadata; the endpoint itself is app-auth
   only — user flows read the same fields from `get_message`).
@@ -96,9 +97,10 @@ npm run smoke      # live check: read-only by default; full disposable write cyc
   ids/emails, but messages, threads, members, reactions and attachments are addressed only by
   the full names the API returns — descriptions must keep steering the model to
   `list_messages`/`list_members`/`manage_reactions list` first.
-- **Domain limits stay documented, not faked.** No message text search (filters are createTime
-  and thread.name only), no DM creation in `find_direct_message`, no card sends with user
-  auth, no media byte transfer — say so in descriptions and route the rest to `raw_request`.
+- **Domain limits stay documented, not faked.** `search_messages` misses Chat-app messages and
+  muted spaces, `list_messages` filters only by createTime and thread.name, no DM creation in
+  `find_direct_message`, no cards in `send_message`, no media byte transfer — say so in
+  descriptions and route the rest to `raw_request`.
 - **Validate inputs with zod** in `inputSchema`; reuse the shared schema **factories** in
   `util.ts` (a fresh schema per field avoids `$ref` dedup in the JSON schema).
 - **Annotations are pinned per tool** in `annotations.test.ts` — changing one is a conscious

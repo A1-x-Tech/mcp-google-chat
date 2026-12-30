@@ -17,6 +17,8 @@ function harness(opts: { throwOn?: string } = {}) {
     };
   const client = {
     listMessages: make("listMessages"),
+    searchMessages: make("searchMessages"),
+    listMessagePins: make("listMessagePins"),
     getMessage: make("getMessage"),
     createMessage: make("createMessage"),
     updateMessage: make("updateMessage"),
@@ -32,12 +34,14 @@ function harness(opts: { throwOn?: string } = {}) {
   return { calls, tools };
 }
 
-test("registers the five message tools", () => {
+test("registers the seven message tools", () => {
   const { tools } = harness();
   assert.deepEqual(Object.keys(tools).sort(), [
     "delete_message",
     "get_message",
+    "list_message_pins",
     "list_messages",
+    "search_messages",
     "send_message",
     "update_message",
   ]);
@@ -64,6 +68,16 @@ test("list_messages forwards normalized filters", async () => {
     pageSize: 100,
     pageToken: "tok",
   });
+});
+
+test("search_messages and list_message_pins forward normalized params", async () => {
+  const { calls, tools } = harness();
+  await tools.search_messages({ query: "tasks has_link()", page_size: 50, page_token: "tok" });
+  await tools.list_message_pins({ space: "AAA", page_size: 10, page_token: "tok" });
+  assert.deepEqual(calls, [
+    { method: "searchMessages", params: [{ query: "tasks has_link()", pageSize: 50, pageToken: "tok" }] },
+    { method: "listMessagePins", params: [{ space: "AAA", pageSize: 10, pageToken: "tok" }] },
+  ]);
 });
 
 test("get_message passes the message name through", async () => {

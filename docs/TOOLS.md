@@ -18,7 +18,7 @@ returns them (`spaces/<space>/messages/<message>`, ...).
 With the OAuth refresh triple the server acts **as the signed-in user**:
 messages send under their name; only their own messages and reactions can be
 edited/deleted; membership writes additionally need the user to be a space
-manager. Acting as a **Chat app** (cards, app DMs, `get_attachment`,
+manager. Acting as a **Chat app** (app DMs, `get_attachment`,
 `delete_message force`) is a separate Google Cloud configuration (service
 account + Chat app settings); the only bridge here is a static
 `GOOGLE_CHAT_ACCESS_TOKEN` minted externally for that service account.
@@ -51,7 +51,9 @@ Scopes requested by a login: `chat.spaces.readonly`, `chat.messages`, `chat.mess
 
 | Tool | Description |
 |---|---|
-| `list_messages` | Messages in a space. Filters: `created_after` (createTime) and `thread_name` — the API's only two; `order` asc/desc; `show_deleted`. Poll incrementally with `created_after`. |
+| `list_messages` | Messages in a space. Filters: `created_after` (createTime) and `thread_name` — this method's only two; `order` asc/desc; `show_deleted`. Poll incrementally with `created_after`. |
+| `search_messages` | `messages:search` over all spaces the user is in. `query` in the API syntax (≤1000 chars): keywords, `sender.name`, `space.name`, `space.display_name`, `space.space_type`, `create_time`, `attachment:*`, mentions, `has_link()`. Skips Chat-app messages, blocked users and muted spaces. |
+| `list_message_pins` | Pinned messages of a space: pin name and message name only; read the content with `get_message`. |
 | `get_message` | One message by full name (also `spaces/<s>/messages/client-<id>` custom ids): text, sender, `thread.name`, `attachment[]` metadata, reaction summaries. |
 | `send_message` | Sends text (≤4096 chars, Chat markup) as the user. Threads: `thread_name` or `thread_key` + `reply_option` (`fallback_to_new_thread` default, `or_fail`); the client sets `messageReplyOption` automatically when a thread is targeted. `message_id` (`client-...`) makes sends addressable/deduplicable. Never retried after 5xx/timeout. |
 | `update_message` | PATCH with `updateMask=text` — replaces the text of the user's OWN message. |
@@ -100,7 +102,9 @@ Grant only what the session needs; the server sends whatever token it was given:
 | Task | Scope |
 |---|---|
 | List/read spaces, find DM | `https://www.googleapis.com/auth/chat.spaces.readonly` |
-| Read messages | `https://www.googleapis.com/auth/chat.messages.readonly` |
+| List pinned messages | `https://www.googleapis.com/auth/chat.spaces.readonly` |
+| Read and search messages | `https://www.googleapis.com/auth/chat.messages.readonly` |
+| `is_unread()` in search_messages | `https://www.googleapis.com/auth/chat.users.readstate.readonly` |
 | Send messages | `https://www.googleapis.com/auth/chat.messages.create` |
 | Edit/delete own messages | `https://www.googleapis.com/auth/chat.messages` |
 | List reactions | `https://www.googleapis.com/auth/chat.messages.reactions.readonly` |

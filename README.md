@@ -11,7 +11,7 @@
 
 It uses the Google Chat API with your Google account and acts as the signed-in user: messages send under your name, and only your own messages and reactions can be edited or deleted. It makes the limits of the Chat API explicit instead of implying that every chat task is possible.
 
-- **20 tools.** Connect from the chat, discover spaces and direct messages, read and send messages with thread control, manage emoji reactions, read attachment metadata and manage membership.
+- **22 tools.** Connect from the chat, discover spaces and direct messages, search, read and send messages with thread control, manage emoji reactions, read attachment metadata and manage membership.
 - **Connects from the conversation.** Say "connect Google Chat": the server walks you through the OAuth client, catches Google's redirect on `127.0.0.1` with PKCE and keeps the tokens itself — no config files, no restart.
 - **You act as yourself.** Sends appear under your name; edits and deletes stop at your own messages and reactions.
 - **A send is never replayed.** After an ambiguous failure the server does not retry a write — a replayed send would be a duplicate message in a real room.
@@ -203,9 +203,9 @@ Check it with **MCP: List Servers**.
 1. With the OAuth refresh credentials the server acts **as the signed-in user**: messages send under your name, and edits and deletes reach only your own messages and reactions. Membership changes additionally require you to be a space manager.
 2. Spaces accept a bare id, but messages, threads, members, reactions and attachments are addressed by the **full resource names** the API returns — list first, then act on an exact name.
 3. A reply targets a thread by its name or by a thread key. By default a send falls back to starting a new thread when the target cannot be threaded; you can ask it to fail instead.
-4. Acting as a **Chat app** — cards, app direct messages, the dedicated attachment endpoint, forced deletes — is a separate Google Cloud configuration; the only bridge here is a service-account access token supplied as `GOOGLE_CHAT_ACCESS_TOKEN`.
+4. Acting as a **Chat app** — app direct messages, the dedicated attachment endpoint, forced deletes — is a separate Google Cloud configuration; the only bridge here is a service-account access token supplied as `GOOGLE_CHAT_ACCESS_TOKEN`.
 
-The Chat API cannot search message text — the only message filters are creation time and thread. `find_direct_message` finds an existing DM but never creates one, and file bytes are not downloaded or uploaded through this server. Space creation and the other uncovered API methods go through `raw_request`.
+`search_messages` looks through every space you are in, but the Chat API leaves out messages from Chat apps, from blocked users and in spaces you have muted. `send_message` sends text only; cards go through `raw_request`. `find_direct_message` finds an existing DM but never creates one, and file bytes are not downloaded or uploaded through this server. Space creation and the other uncovered API methods go through `raw_request`.
 
 ## What can change
 
