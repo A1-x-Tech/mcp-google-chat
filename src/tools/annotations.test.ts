@@ -46,6 +46,8 @@ const EXPECTED: Record<string, Annotations> = {
   search_spaces: READ_ONLY,
   find_direct_message: READ_ONLY,
   list_messages: READ_ONLY,
+  search_messages: READ_ONLY,
+  list_message_pins: READ_ONLY,
   get_message: READ_ONLY,
   send_message: WRITE,
   update_message: UPDATE,
@@ -57,7 +59,7 @@ const EXPECTED: Record<string, Annotations> = {
   raw_request: DESTRUCTIVE,
 };
 
-test("registers all fourteen tools with annotations", () => {
+test("registers all sixteen tools with annotations", () => {
   assert.deepEqual(Object.keys(ANN).sort(), Object.keys(EXPECTED).sort());
   for (const [name, a] of Object.entries(ANN)) {
     assert.ok(a, `${name} is missing annotations`);

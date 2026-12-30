@@ -37,10 +37,11 @@ The tool reads Google Chat data and does not change it.
 
 ## Errors and limitations
 
-The API's only filters are createTime and thread.name — there is NO text search; match text client-side. Works only with user authentication and the chat.messages.readonly (or chat.messages) scope, and the user must be a member of the space. Poll with `created_after` + `page_token` instead of re-listing history — quotas are per minute.
+The only filters here are createTime and thread.name; to find messages by text, sender or mention use `search_messages`. Works only with user authentication and the chat.messages.readonly (or chat.messages) scope, and the user must be a member of the space. Poll with `created_after` + `page_token` instead of re-listing history — quotas are per minute.
 
 ## Related MCP tools
 
+- [Search messages](./search-messages.md) — `search_messages`
 - [Get a message](./get-message.md) — `get_message`
 - [Send a message](./send-message.md) — `send_message`
 - [List spaces](./list-spaces.md) — `list_spaces`

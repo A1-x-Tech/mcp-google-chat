@@ -288,6 +288,36 @@ test("findDirectMessage normalizes a bare email into users/<email>", async () =>
 
 // ---- Messages endpoint mapping ----
 
+test("searchMessages posts the query verbatim to spaces/-", async () => {
+  const mock = mockFetch(defaultHandler);
+  const query = '"release notes" AND space.name = "spaces/AAA" AND create_time >= "2026-08-01T00:00:00Z"';
+  try {
+    const client = new GoogleChatClient(staticConfig());
+    await client.searchMessages({ query, pageSize: 50, pageToken: "tok" });
+    await client.searchMessages({ query: "tasks" });
+    assert.equal(mock.calls[0].url, `${BASE}/v1/spaces/-/messages:search`);
+    assert.equal(mock.calls[0].method, "POST");
+    assert.deepEqual(JSON.parse(mock.calls[0].body as string), { filter: query, pageSize: 50, pageToken: "tok" });
+    assert.deepEqual(JSON.parse(mock.calls[1].body as string), { filter: "tasks" });
+  } finally {
+    mock.restore();
+  }
+});
+
+test("listMessagePins reads the pins of one space", async () => {
+  const mock = mockFetch(defaultHandler);
+  try {
+    await new GoogleChatClient(staticConfig()).listMessagePins({ space: "AAA", pageSize: 10, pageToken: "tok" });
+    const url = new URL(mock.calls[0].url);
+    assert.equal(url.pathname, "/v1/spaces/AAA/messagePins");
+    assert.equal(url.searchParams.get("pageSize"), "10");
+    assert.equal(url.searchParams.get("pageToken"), "tok");
+    assert.equal(mock.calls[0].method, "GET");
+  } finally {
+    mock.restore();
+  }
+});
+
 test("listMessages builds the createTime/thread filter and orderBy", async () => {
   const mock = mockFetch(defaultHandler);
   try {

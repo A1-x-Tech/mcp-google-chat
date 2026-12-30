@@ -36,7 +36,7 @@ A new message appears in the space under the authenticated user's name. This cre
 
 ## Errors and limitations
 
-Needs the chat.messages.create or chat.messages scope and membership in the space. A send is NEVER retried after a 5xx/timeout — check with list_messages before re-sending; reusing a `message_id` fails with ALREADY_EXISTS, which makes accidental duplicates detectable. Cards (cardsV2) require app authentication and are out of scope. In non-threaded spaces the thread parameters are ignored by the API.
+Needs the chat.messages.create or chat.messages scope and membership in the space. A send is NEVER retried after a 5xx/timeout — check with list_messages before re-sending; reusing a `message_id` fails with ALREADY_EXISTS, which makes accidental duplicates detectable. The tool sends text only; cards (cardsV2) go through `raw_request`. In non-threaded spaces the thread parameters are ignored by the API.
 
 ## Related MCP tools
 

@@ -1,6 +1,6 @@
 # Google Chat MCP capabilities
 
-This catalog contains 20 public pages—one for every registered MCP tool in `mcp-google-chat`. Each page starts with the user's task, explains the result, and states whether the call changes real data.
+This catalog contains 22 public pages—one for every registered MCP tool in `mcp-google-chat`. Each page starts with the user's task, explains the result, and states whether the call changes real data.
 
 Use this catalog to choose a ready-made capability. Full parameter schemas and API response details remain in the [technical reference](../TOOLS.md).
 
@@ -23,6 +23,8 @@ Use this catalog to choose a ready-made capability. Full parameter schemas and A
 ## Messages
 
 - [List messages](./list-messages.md) — Lists messages in a space with sender, thread, attachments and reaction summaries. **Impact:** read-only.
+- [Search messages](./search-messages.md) — Finds messages by text, sender, mention, date or attachment across all spaces the user is in. **Impact:** read-only.
+- [List pinned messages](./list-message-pins.md) — Lists the messages pinned in a space. **Impact:** read-only.
 - [Get a message](./get-message.md) — Fetches one message by its resource name. **Impact:** read-only.
 - [Send a message](./send-message.md) — Sends a text message to a space or thread as the authenticated user. **Impact:** changes data.
 - [Update a message](./update-message.md) — Replaces the text of a message the user sent. **Impact:** destructive operation.

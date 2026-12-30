@@ -25,13 +25,14 @@ const INSTRUCTIONS =
   "memberships — not Gmail, Meet or Drive. With the OAuth refresh triple the server acts AS THE " +
   "SIGNED-IN USER: messages send under their name, and only their OWN messages/reactions can be " +
   "edited or deleted — a PERMISSION_DENIED there is a Chat ownership rule, not broken auth. " +
-  "Acting as a Chat app (cards, app DMs, get_attachment, delete force) is a separate Cloud " +
+  "Acting as a Chat app (app DMs, get_attachment, delete force) is a separate Cloud " +
   "configuration; the only bridge is a static service-account GOOGLE_CHAT_ACCESS_TOKEN. " +
   "Discovery: list_spaces shows only spaces the user is in; search_spaces reaches the whole " +
   "organization but needs a Workspace ADMIN; find_direct_message finds an existing DM and 404s " +
-  "if none exists (creating one needs spaces:setup via raw_request). There is NO text search over " +
-  "messages: list_messages filters only by createTime and thread.name — poll incrementally with " +
-  "created_after, match text client-side. Replying into a thread requires thread_name/thread_key " +
+  "if none exists (creating one needs spaces:setup via raw_request). Find messages by text, sender " +
+  "or mention with search_messages, which skips Chat-app messages and muted spaces; list_messages " +
+  "reads one space in full and filters only by createTime and thread.name — poll incrementally with " +
+  "created_after. Replying into a thread requires thread_name/thread_key " +
   "on send_message; otherwise a new thread starts. Membership writes additionally require the " +
   "user to be a space manager. Attachment metadata rides on get_message; raw bytes (upload/" +
   "download) are outside these tools. Per-user quotas are per minute and 429s are retried with " +

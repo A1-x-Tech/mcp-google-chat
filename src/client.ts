@@ -474,6 +474,29 @@ export class GoogleChatClient {
     );
   }
 
+  /**
+   * Searches messages across every space the user is in. The API accepts only
+   * `spaces/-` as the parent; narrowing to a space goes into the filter, which
+   * is the API's own syntax and is passed through verbatim.
+   */
+  async searchMessages(p: { query: string; pageSize?: number; pageToken?: string }): Promise<unknown> {
+    return this.request(
+      "POST",
+      "v1/spaces/-/messages:search",
+      compact({ filter: p.query, pageSize: p.pageSize, pageToken: p.pageToken }),
+    );
+  }
+
+  /** Lists the pinned messages of a space (resource names only, not the message content). */
+  async listMessagePins(p: { space: string; pageSize?: number; pageToken?: string }): Promise<unknown> {
+    return this.request(
+      "GET",
+      `v1/${asSpaceName(p.space)}/messagePins`,
+      undefined,
+      compact({ pageSize: p.pageSize, pageToken: p.pageToken }),
+    );
+  }
+
   /** One message by its full resource name (text, sender, thread, attachments, reactions summary). */
   async getMessage(message: string): Promise<unknown> {
     return this.request("GET", `v1/${asMessageName(message)}`);
